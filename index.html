@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NECTA Style Quiz: Globalization | 20 Questions | Tanzanian Exams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f7f0;
+            color: #1e2a1f;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .quiz-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px rgba(0, 20, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid #cce0cc;
+        }
+
+        /* header */
+        .quiz-header {
+            background: linear-gradient(135deg, #1e4a2f, #0e3a1f);
+            color: white;
+            padding: 1.8rem 2rem;
+            text-align: center;
+        }
+
+        .quiz-header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-header h1 span {
+            background: #f5b042;
+            color: #1e3a1f;
+            font-size: 1rem;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            vertical-align: middle;
+        }
+
+        .subtitle {
+            margin-top: 0.5rem;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .necta-badge {
+            display: inline-block;
+            background: #ffffff20;
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* progress area */
+        .progress-area {
+            background: #fef9e6;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            border-bottom: 2px solid #dcf0dc;
+        }
+
+        .counter {
+            background: #1e4a2f;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .score-card {
+            background: #2b6e46;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .status {
+            background: #e9ece5;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #2c5e2e;
+        }
+
+        /* questions wrapper */
+        .questions-wrapper {
+            padding: 2rem;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .question-item {
+            background: #fefef7;
+            border-radius: 1.2rem;
+            padding: 1.3rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e0efdd;
+            transition: 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            color: #1a3a1a;
+            display: flex;
+            gap: 10px;
+        }
+
+        .q-num {
+            background: #e2efdf;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #1e5e2d;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.7rem;
+            margin-top: 0.5rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f9fbf7;
+            padding: 0.6rem 1rem;
+            border-radius: 60px;
+            border: 1px solid #d4e8d0;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.95rem;
+        }
+
+        .option-label:hover {
+            background: #eaf4e6;
+            border-color: #9bc18f;
+        }
+
+        input[type="radio"] {
+            accent-color: #2b7a4b;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .feedback {
+            margin-top: 0.7rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            background: #f1f3ef;
+            display: inline-block;
+        }
+
+        .feedback.correct {
+            background: #d9f0da;
+            color: #0f5429;
+            border-left: 4px solid #2b7a4b;
+        }
+
+        .feedback.wrong {
+            background: #ffe6e5;
+            color: #ac3a2e;
+            border-left: 4px solid #c7362a;
+        }
+
+        /* action buttons */
+        .quiz-actions {
+            padding: 1.5rem 2rem;
+            background: #fafdf5;
+            border-top: 1px solid #dcf0dc;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #2b6e46;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        button.reset-btn {
+            background: #b86224;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .result-panel {
+            background: #eef6ea;
+            margin: 0 2rem 2rem 2rem;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #4c6e3e;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 650px) {
+            .questions-wrapper {
+                padding: 1rem;
+            }
+            .options {
+                grid-template-columns: 1fr;
+            }
+            .quiz-header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>
+            📘 NECTA STYLE EXAMINATION
+            <span>Globalization</span>
+        </h1>
+        <div class="subtitle">20 Multiple Choice Questions • Based on Tanzanian Syllabus (Form 5-6 & CSEE)</div>
+        <div class="necta-badge">🇹🇿 Past Paper Pattern • The United Republic of Tanzania</div>
+    </div>
+
+    <div class="progress-area">
+        <div class="counter" id="questionCounter">📋 Questions: 0 / 20</div>
+        <div class="score-card" id="liveScoreDisplay">⭐ Score: 0 / 20</div>
+        <div class="status" id="quizStatus">⚡ Not Submitted</div>
+    </div>
+
+    <div class="questions-wrapper" id="questionsContainer"></div>
+
+    <div class="quiz-actions">
+        <button id="submitQuizBtn">✅ Submit Answers</button>
+        <button id="resetQuizBtn" class="reset-btn">🔄 Reset & Try Again</button>
+    </div>
+
+    <div id="resultPanel" class="result-panel" style="display: none;"></div>
+    <footer>⚠️ Designed for revision: 20 NECTA-format questions on globalization, technology & development impacts.</footer>
+</div>
+
+<script>
+    // ------------------- 20 NECTA-STYLE GLOBALIZATION QUESTIONS -------------------
+    // These questions reflect typical NECTA examination patterns: definitions, Tanzania case studies, technological advancements, economic integration, and global effects.
+    const QUESTIONS = [
+        { text: "Which of the following best defines globalization?", options: ["The complete isolation of national economies", "The increasing interdependence of economies, cultures, and populations through cross-border flows", "The domination of one culture over others", "The process of nationalizing all industries"], correct: 1 },
+        { text: "One major driver of globalization in the 21st century has been:", options: ["Decline of the internet", "Technological advancements in communication and transport", "Increase in trade tariffs", "Reduction in foreign investments"], correct: 1 },
+        { text: "Which international organization is primarily responsible for regulating global trade?", options: ["World Bank", "International Monetary Fund (IMF)", "World Trade Organization (WTO)", "United Nations (UN)"], correct: 2 },
+        { text: "The rapid spread of mobile money services like M-Pesa in Tanzania is an example of:", options: ["Cultural globalization", "Technological globalization and financial inclusion", "Political isolation", "De-industrialization"], correct: 1 },
+        { text: "Which of the following is a positive effect of globalization on Tanzania's economy?", options: ["Increased foreign direct investment (FDI)", "Complete loss of local cultures", "Higher trade barriers exclusively", "Reduced access to global markets"], correct: 0 },
+        { text: "Tanzania is a member of which major regional economic bloc that promotes free trade among East African nations?", options: ["ECOWAS", "SADC only", "EAC (East African Community)", "COMESA only"], correct: 2 },
+        { text: "The term 'glocalization' refers to:", options: ["Rejection of all global products", "Adaptation of global products and ideas to local cultures", "Complete cultural uniformity", "Only selling local goods internationally"], correct: 1 },
+        { text: "Which advancement in technology has most contributed to the ‘digital divide’ between developed and developing nations?", options: ["Steam engines", "Artificial intelligence and high-speed broadband infrastructure", "Printing press", "Analog telephones"], correct: 1 },
+        { text: "One major challenge of globalization for Tanzania's manufacturing sector is:", options: ["Access to modern machinery", "Increased competition from cheap imports", "Higher export demand", "More skilled labor from abroad"], correct: 1 },
+        { text: "The African Continental Free Trade Area (AfCFTA) aims to:", options: ["Increase tariffs among African states", "Create a single continental market for goods and services", "Limit the movement of people", "Reduce technological cooperation"], correct: 1 },
+        { text: "Which of the following best describes 'economic liberalization' as part of globalization?", options: ["Government control of all prices", "Reduction of trade barriers and opening up economies", "Increase in import duties only", "Complete ban on foreign investment"], correct: 1 },
+        { text: "Which statement correctly reflects the impact of technological advancement on globalization?", options: ["Technology only benefits wealthy nations", "Advancements like the internet, AI, and 5G accelerate global integration", "Technology has no link to globalization", "Technology reduces cross-border trade"], correct: 1 },
+        { text: "The 'brain drain' phenomenon in the context of globalization refers to:", options: ["Increase in local talent", "Emigration of skilled professionals from developing to developed countries", "Inflow of foreign experts only", "Technological transfer"], correct: 1 },
+        { text: "Which Tanzanian policy framework specifically addresses industrialization and global competitiveness (aligned with Vision 2025)?", options: ["FYDP III (Five-Year Development Plan 2021-2026)", "Agricultural Sector Development Program only", "Wildlife Conservation Act", "Education for All"], correct: 0 },
+        { text: "The expansion of global supply chains has led to:", options: ["Decreased interdependence of nations", "Increased vulnerability to shocks like pandemics but also efficiency gains", "Complete self-sufficiency for all countries", "Elimination of international trade"], correct: 1 },
+        { text: "One negative cultural effect of globalization often discussed in NECTA syllabi is:", options: ["Cultural hybridization", "Erosion of indigenous languages and traditions", "Improved global understanding", "More tourism revenue only"], correct: 1 },
+        { text: "Which technological tool has greatly enhanced precision agriculture and contributed to agricultural globalization in Tanzania?", options: ["Satellite-based drones & mobile advisory apps", "Hand hoes only", "Ox-plough without any digital tools", "Traditional irrigation exclusively"], correct: 0 },
+        { text: "The term 'outsourcing' in globalization refers to:", options: ["Producing all goods locally", "Contracting business processes to external companies often in other countries to reduce costs", "Increasing government regulations", "Banning foreign services"], correct: 1 },
+        { text: "A major argument in favor of globalization for developing countries like Tanzania is:", options: ["Access to new technologies, markets, and capital", "Increased poverty without any benefits", "Loss of all sovereignty", "Reduced foreign exchange earnings"], correct: 0 },
+        { text: "According to the Tanzanian syllabus, sustainable globalization emphasizes:", options: ["Unlimited resource extraction", "Balancing economic growth, social equity, and environmental protection", "Only focusing on economic profits", "Ignoring technology transfer"], correct: 1 }
+    ];
+
+    // user selections: array storing selected option index (0-3) or -1 for unanswered
+    let userAnswers = new Array(QUESTIONS.length).fill(-1);
+    let quizSubmitted = false;
+
+    // DOM elements
+    const questionsContainer = document.getElementById('questionsContainer');
+    const questionCounterSpan = document.getElementById('questionCounter');
+    const liveScoreSpan = document.getElementById('liveScoreDisplay');
+    const quizStatusSpan = document.getElementById('quizStatus');
+    const resultPanelDiv = document.getElementById('resultPanel');
+    const submitBtn = document.getElementById('submitQuizBtn');
+    const resetBtn = document.getElementById('resetQuizBtn');
+
+    // Helper: update header counters (answered + score preview if submitted)
+    function updateHeaderInfo() {
+        const answeredCount = userAnswers.filter(a => a !== -1).length;
+        questionCounterSpan.innerText = `📋 Questions: ${answeredCount} / 20`;
+        if (!quizSubmitted) {
+            liveScoreSpan.innerText = `⭐ Score: -- / 20 (pending)`;
+            quizStatusSpan.innerText = `⚡ Not Submitted`;
+            quizStatusSpan.style.background = "#e9ece5";
+        } else {
+            const finalScore = computeScore();
+            liveScoreSpan.innerText = `⭐ Score: ${finalScore} / 20`;
+            quizStatusSpan.innerText = `✅ Submitted`;
+            quizStatusSpan.style.background = "#d9f0da";
+        }
+    }
+
+    // compute total correct
+    function computeScore() {
+        let correctCount = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            if (userAnswers[i] === QUESTIONS[i].correct) correctCount++;
+        }
+        return correctCount;
+    }
+
+    // render all questions dynamically (preserves radio states, feedback if submitted)
+    function renderQuestions() {
+        if (!questionsContainer) return;
+        questionsContainer.innerHTML = '';
+
+        QUESTIONS.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.classList.add('question-item');
+            qDiv.dataset.qid = idx;
+
+            // question text with number
+            const qTextDiv = document.createElement('div');
+            qTextDiv.classList.add('question-text');
+            qTextDiv.innerHTML = `<span class="q-num">${idx+1}</span> <span>${q.text}</span>`;
+            qDiv.appendChild(qTextDiv);
+
+            // options grid
+            const optionsDiv = document.createElement('div');
+            optionsDiv.classList.add('options');
+            q.options.forEach((opt, optIdx) => {
+                const label = document.createElement('label');
+                label.classList.add('option-label');
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q_${idx}`;
+                radio.value = optIdx;
+                radio.checked = (userAnswers[idx] === optIdx);
+                if (quizSubmitted) radio.disabled = true; // disable after submission
+                radio.addEventListener('change', (e) => {
+                    if (!quizSubmitted) {
+                        userAnswers[idx] = parseInt(e.target.value);
+                        // re-render to update feedback? but we will just keep dynamic, but redo feedback after change? we can live update the feedback DOM to remove old and update.
+                        // but for simplicity: re-render the whole quiz? that might lose focus, better update only the feedback area of this question dynamically.
+                        updateSingleQuestionFeedback(qDiv, idx);
+                        updateHeaderInfo();
+                    }
+                });
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(` ${String.fromCharCode(65+optIdx)}. ${opt}`));
+                optionsDiv.appendChild(label);
+            });
+            qDiv.appendChild(optionsDiv);
+
+            // feedback area: if submitted show correct/incorrect, if not submitted and answered show "answer recorded"
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.classList.add('feedback');
+            if (quizSubmitted) {
+                const isCorrect = (userAnswers[idx] === q.correct);
+                if (isCorrect) {
+                    feedbackDiv.classList.add('correct');
+                    feedbackDiv.innerHTML = `✅ Correct! The answer is: ${q.options[q.correct]}`;
+                } else {
+                    feedbackDiv.classList.add('wrong');
+                    const correctOptionLetter = String.fromCharCode(65+q.correct);
+                    feedbackDiv.innerHTML = `❌ Incorrect. Correct answer: ${correctOptionLetter}. ${q.options[q.correct]}`;
+                }
+            } else {
+                if (userAnswers[idx] !== -1) {
+                    feedbackDiv.classList.add('correct');
+                    feedbackDiv.style.background = "#eef3ea";
+                    feedbackDiv.innerHTML = `📌 Your current selection: Option ${String.fromCharCode(65+userAnswers[idx])}. You can change before submission.`;
+                } else {
+                    feedbackDiv.innerHTML = `⚡ Select an answer.`;
+                    feedbackDiv.style.background = "#f9f9f4";
+                }
+            }
+            qDiv.appendChild(feedbackDiv);
+            questionsContainer.appendChild(qDiv);
+        });
+    }
+
+    // helper to update only the feedback of a specific question after radio change (without full re-render)
+    function updateSingleQuestionFeedback(qDiv, qIndex) {
+        const existingFeedback = qDiv.querySelector('.feedback');
+        if (!existingFeedback) return;
+        const qData = QUESTIONS[qIndex];
+        if (quizSubmitted) return; // if submitted, no live feedback change
+        if (userAnswers[qIndex] !== -1) {
+            existingFeedback.classList.add('correct');
+            existingFeedback.classList.remove('wrong');
+            existingFeedback.style.background = "#eef3ea";
+            existingFeedback.innerHTML = `📌 Your current selection: Option ${String.fromCharCode(65+userAnswers[qIndex])}. You can change before submission.`;
+        } else {
+            existingFeedback.classList.remove('correct', 'wrong');
+            existingFeedback.style.background = "#f9f9f4";
+            existingFeedback.innerHTML = `⚡ Select an answer.`;
+        }
+        // also update radio selection style visually on all labels in this question (keep consistency)
+        const labels = qDiv.querySelectorAll('.option-label');
+        labels.forEach((label, optIdx) => {
+            const radio = label.querySelector('input');
+            if (radio) {
+                radio.checked = (userAnswers[qIndex] === optIdx);
+            }
+        });
+    }
+
+    // submit quiz action: compute final score, display result panel, disable radios, re-render complete
+    function submitQuiz() {
+        if (quizSubmitted) {
+            // optional: just show alert but not necessary
+            resultPanelDiv.style.display = "block";
+            resultPanelDiv.innerHTML = `<span>⚠️ You have already submitted. Press "Reset" to retake the quiz.</span>`;
+            return;
+        }
+        // check if at least one answer? but NECTA style you can submit partially; We'll handle anyway
+        quizSubmitted = true;
+        const finalScore = computeScore();
+        const totalAnswered = userAnswers.filter(a => a !== -1).length;
+        let gradeMessage = '';
+        if (finalScore >= 18) gradeMessage = '🎖️ Excellent! Mastery of Globalization concepts (NECTA Grade A)';
+        else if (finalScore >= 15) gradeMessage = '📘 Very Good! Strong understanding (Grade B)';
+        else if (finalScore >= 12) gradeMessage = '📚 Good. Review a few questions to improve (Grade C)';
+        else if (finalScore >= 8) gradeMessage = '📖 Fair. Revise notes on key definitions & Tanzania case studies.';
+        else gradeMessage = '📌 Need more revision. Re-read globalization notes & technology impacts.';
+
+        resultPanelDiv.style.display = "block";
+        resultPanelDiv.innerHTML = `
+            <strong>🎯 NECTA STYLE RESULT</strong><br>
+            Your score: ${finalScore} / 20 (${(finalScore/20*100).toFixed(0)}%)<br>
+            ${gradeMessage}<br>
+            <span style="font-size:0.85rem;">✅ Answers are now locked. Press Reset to try again.</span>
+        `;
+        // re-render full quiz with correct answers shown and disabled radios
+        renderQuestions();
+        updateHeaderInfo();
+        // scroll slightly to result panel
+        resultPanelDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // reset quiz fully
+    function resetQuiz() {
+        quizSubmitted = false;
+        userAnswers = new Array(QUESTIONS.length).fill(-1);
+        resultPanelDiv.style.display = "none";
+        resultPanelDiv.innerHTML = '';
+        renderQuestions();
+        updateHeaderInfo();
+        // any additional scroll
+        questionsContainer.scrollTop = 0;
+    }
+
+    // initial rendering & event binding
+    function init() {
+        renderQuestions();
+        updateHeaderInfo();
+        submitBtn.addEventListener('click', submitQuiz);
+        resetBtn.addEventListener('click', resetQuiz);
+    }
+
+    init();
+</script>
+</body>
+</html>
